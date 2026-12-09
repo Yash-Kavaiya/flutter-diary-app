@@ -29,6 +29,13 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // Android's release lint check crashes while parsing a plugin's
+        // Javadoc (NoSuchMethodError in JavaDocParser), which fails release
+        // builds. Lint can still be run on demand with ./gradlew lint.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
