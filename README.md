@@ -76,7 +76,12 @@ and by hand (Actions → Build → Run workflow). It:
 3. Builds an unsigned iOS app on macOS and zips it as an `.ipa` →
    artifact `diary-app-ios-unsigned`.
 
-Download them from the workflow run's **Artifacts** section. The APK installs
+4. On pushes to `main`, publishes both files as a GitHub release
+   (`build-<run number>`). The newest APK is always at
+   `https://github.com/Yash-Kavaiya/flutter-diary-app/releases/latest/download/diary-app.apk`
+   (the repo is private, so you must be signed in to GitHub to download).
+
+They are also in the workflow run's **Artifacts** section. The APK installs
 on any Android phone (allow installs from unknown sources). The iOS file is
 unsigned, so it can't be installed until it's signed.
 

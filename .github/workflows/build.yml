@@ -88,3 +88,31 @@ jobs:
           path: dist/diary-app-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    name: Publish release
+    # Only for pushes to main (and manual runs), not for pull requests.
+    if: github.event_name != 'pull_request'
+    needs: [android, ios]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+      - name: Create GitHub release with the APK and iOS file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir dist
+          cp artifacts/diary-app-android-apk/app-release.apk dist/diary-app.apk
+          cp artifacts/diary-app-ios-unsigned/diary-app-unsigned.ipa dist/diary-app-ios-unsigned.ipa
+          gh release create "build-${{ github.run_number }}" dist/* \
+            --target "${{ github.sha }}" \
+            --title "Build ${{ github.run_number }}" \
+            --notes "Automatic build of ${{ github.sha }}. diary-app.apk is signed with the debug key (for testing, not the Play Store). The iOS file is unsigned." \
+            --prerelease=false \
+            --latest
