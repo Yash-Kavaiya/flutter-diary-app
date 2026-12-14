@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/design/diary_colors.dart';
+
 import '../../domain/stroke.dart';
 
 /// Paints strokes. Used by the live canvas and by thumbnails, which pass a
@@ -65,8 +67,8 @@ class DrawingThumbnail extends StatelessWidget {
           height: height,
           width: width,
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
+            color: DiaryColors.of(context).paper,
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: Theme.of(context).colorScheme.outlineVariant,
             ),

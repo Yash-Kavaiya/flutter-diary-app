@@ -36,7 +36,7 @@ void main() {
       ),
     );
     await settle(tester);
-    expect(find.text('How was today, in one line?'), findsOneWidget);
+    expect(find.text('Your story starts here'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('new-entry')));
     await settle(tester);
@@ -50,7 +50,7 @@ void main() {
     await settle(tester);
 
     expect(find.text('Shipped the first build'), findsOneWidget);
-    expect(find.text('😄'), findsOneWidget);
+    expect(find.text('Great'), findsWidgets);
 
     // Dispose the tree so drift's stream timers finish before the test ends.
     await tester.pumpWidget(const SizedBox.shrink());

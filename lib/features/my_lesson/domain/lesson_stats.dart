@@ -10,6 +10,8 @@ class LessonStats {
     required this.averageMood,
     required this.modeCounts,
     required this.correlations,
+    this.recentDays = const [],
+    this.totalWords = 0,
   });
 
   final int entryCount;
@@ -18,6 +20,16 @@ class LessonStats {
   final double? averageMood;
   final Map<String, int> modeCounts;
   final List<ActivityCorrelation> correlations;
+
+  /// The last [trendDays] days, oldest first, for the mood chart and the
+  /// week strip on the home screen.
+  final List<DayMood> recentDays;
+
+  /// Words written and dictated across every entry.
+  final int totalWords;
+
+  /// Length of [recentDays].
+  static const trendDays = 14;
 
   /// Minimum days in each group before a correlation is shown.
   static const minDaysPerGroup = 5;
@@ -54,8 +66,23 @@ class LessonStats {
         ? null
         : dayMood.values.reduce((a, b) => a + b) / dayMood.length;
 
+    final lastDay = _day(now);
+    final recent = [
+      for (var i = trendDays - 1; i >= 0; i--)
+        () {
+          final day = DateTime(lastDay.year, lastDay.month, lastDay.day - i);
+          return DayMood(
+            day: day,
+            mood: dayMood[day],
+            entries: days[day]?.length ?? 0,
+          );
+        }(),
+    ];
+
     return LessonStats(
       entryCount: entries.length,
+      recentDays: recent,
+      totalWords: entries.fold(0, (sum, e) => sum + e.wordCount),
       activeDays: days.length,
       currentStreak: _streak(days.keys.toSet(), _day(now)),
       averageMood: average,
@@ -113,6 +140,19 @@ class LessonStats {
 
   static double _mean(List<double> xs) =>
       xs.reduce((a, b) => a + b) / xs.length;
+}
+
+/// One day in the recent trend.
+class DayMood {
+  const DayMood({required this.day, required this.mood, required this.entries});
+
+  final DateTime day;
+
+  /// Mean mood of the day's check-ins, or null when there were none.
+  final double? mood;
+
+  /// Number of entries written that day.
+  final int entries;
 }
 
 class ActivityCorrelation {

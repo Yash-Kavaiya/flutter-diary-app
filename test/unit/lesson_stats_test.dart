@@ -54,4 +54,21 @@ void main() {
     ];
     expect(LessonStats.compute(entries, today: today).correlations, isEmpty);
   });
+
+  test('recent days run oldest first and end today', () {
+    final entries = [
+      _entry(daysAgo(0), mood: 5),
+      _entry(daysAgo(0), mood: 3),
+      _entry(daysAgo(2)),
+    ];
+    final stats = LessonStats.compute(entries, today: today);
+    expect(stats.recentDays, hasLength(LessonStats.trendDays));
+    expect(stats.recentDays.last.day, DateTime(2026, 12, 9));
+    expect(stats.recentDays.last.mood, 4);
+    expect(stats.recentDays.last.entries, 2);
+    final twoDaysAgo = stats.recentDays[LessonStats.trendDays - 3];
+    expect(twoDaysAgo.entries, 1);
+    expect(twoDaysAgo.mood, isNull);
+    expect(stats.totalWords, 6);
+  });
 }
