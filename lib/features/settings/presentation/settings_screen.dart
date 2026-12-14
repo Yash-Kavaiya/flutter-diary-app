@@ -37,10 +37,8 @@ class SettingsScreen extends ConsumerWidget {
             Card(
               child: SwitchListTile(
                 secondary: const Icon(Icons.workspace_premium_outlined),
-                title: const Text(
-                  '${AppConfig.premiumName} (developer toggle)',
-                ),
-                subtitle: const Text('Replaced by real subscriptions later'),
+                title: const Text('Unlock ${AppConfig.premiumName}'),
+                subtitle: const Text('Test switch until subscriptions arrive'),
                 value: premium,
                 onChanged: (v) =>
                     ref.read(entitlementProvider.notifier).setPremium(v),

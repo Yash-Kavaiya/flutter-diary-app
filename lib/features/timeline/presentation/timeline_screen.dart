@@ -27,12 +27,16 @@ class TimelineScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final entries = ref.watch(timelineProvider);
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('new-entry'),
-        onPressed: () => context.push(Routes.newEntry),
-        icon: const Icon(Icons.edit_rounded),
-        label: const Text('Write'),
-      ),
+      // The empty state has its own Write button, so the FAB waits until
+      // there is at least one entry.
+      floatingActionButton: (entries.value?.isEmpty ?? true)
+          ? null
+          : FloatingActionButton.extended(
+              key: const Key('new-entry'),
+              onPressed: () => context.push(Routes.newEntry),
+              icon: const Icon(Icons.edit_rounded),
+              label: const Text('Write'),
+            ),
       body: SafeArea(
         bottom: false,
         child: entries.when(
@@ -771,7 +775,8 @@ class _EmptyState extends StatelessWidget {
             spacing: Space.sm,
             runSpacing: Space.sm,
             children: [
-              FilledButton.tonalIcon(
+              FilledButton.icon(
+                key: const Key('new-entry'),
                 onPressed: () => context.push(Routes.newEntry),
                 icon: const Icon(Icons.edit_rounded, size: 18),
                 label: const Text('Write'),

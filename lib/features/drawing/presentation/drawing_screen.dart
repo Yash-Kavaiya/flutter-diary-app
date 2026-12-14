@@ -16,7 +16,7 @@ class DrawingScreen extends StatefulWidget {
 }
 
 class _DrawingScreenState extends State<DrawingScreen> {
-  final _controller = DrawingController();
+  final _controller = DrawingController()..color = _palette.first;
   Size _canvasSize = Size.zero;
 
   static const _palette = [

@@ -354,7 +354,7 @@ class _ModesCard extends StatelessWidget {
             Text('How you journal', style: text.titleMedium),
             const Gap(Space.md),
             ClipRRect(
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: BorderRadius.circular(6),
               child: SizedBox(
                 height: 12,
                 child: Row(

@@ -335,7 +335,13 @@ class _EntryEditorScreenState extends ConsumerState<EntryEditorScreen> {
                     },
                   ),
                 const Gap(Space.lg),
-                _Footer(words: _wordCount),
+                ListenableBuilder(
+                  listenable: Listenable.merge([
+                    for (final item in _items)
+                      if (item is _TextItem) item.controller,
+                  ]),
+                  builder: (context, _) => _Footer(words: _wordCount),
+                ),
               ],
             ),
       bottomNavigationBar: _EditorToolbar(
